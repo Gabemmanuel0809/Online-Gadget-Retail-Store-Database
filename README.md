@@ -39,6 +39,7 @@ Order Details = [Order, Product, Discount Coupon, Quantity, Price Snapshot, Deli
 
 ## Features 
 1.) Stored Procedure with a transaction inside<br>
+2.) Indexes and Views<br>
 
 ## How to run 
 1.) Import either implementation.sql or schema.dbml in your corresponding database application program<br>
