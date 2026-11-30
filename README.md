@@ -35,7 +35,7 @@ Order Details = [Order, Product, Discount Coupon, Quantity, Price Snapshot, Deli
 13.) A Product and Seller can be rated by one or many customers over time<br>
 
 ## ERD Table 
-![ERD Diagram](Logical%20Design/ERD.png)
+![ERD Diagram](LOGICAL%20Design/ERD.png)
 
 ## Features 
 1.) Stored Procedure with a transaction inside<br>
