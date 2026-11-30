@@ -1,0 +1,105 @@
+Table locations {
+    id int [pk, increment]
+    location_name varchar(150) [unique, not null]
+}
+
+Table customers {
+   id int [pk, increment]
+   firstname varchar(50) [not null]
+   middlename varchar(50) [null]
+   lastname varchar(50) [not null]
+   extension_name varchar(50) [null]
+   bdate date [not null]
+   profile_path varchar(120) [null]
+   hashed_password varchar(255) [not null]
+   phone_number varchar(15) [not null]
+   email varchar(100) [unique, not null]
+   facebook_id varchar(50) [null]
+   location_id int [ref: > locations.id]
+}
+
+Table brands {
+   id int [pk, increment]
+   brand_name VARCHAR(120) [not null]
+}
+
+Table sellers {
+  id int [pk, increment]
+  firstname varchar(50) [not null]
+  middlename varchar(50) [null]
+  lastname varchar(50) [not null]
+  extension_name varchar(50) [null]
+  storename VARCHAR(100) [not null]
+  bdate date [not null]
+  image_path varchar(120) [null]
+  hashed_password varchar(255) [not null]
+  phone_number varchar(15) [not null]
+  email varchar(100) [unique, not null]
+  facebook_id varchar(50) [null]
+  location_id int [ref: > locations.id]
+}
+
+Table seller_association {
+  id int [pk, increment]
+  seller_id int [ref: > sellers.id]
+  brand_id int [ref: > brands.id]
+}
+
+Table productTypes {
+   id int [pk, increment]
+   product_type varchar(100) [unique, not null]
+}
+
+Table products {
+  id int [pk, increment]
+  product_model varchar(150) [not null]
+  prodtype_id int [ref: > productTypes.id]
+  brand_id int [ref: > brands.id]
+  prod_image_path varchar(120) [null]
+  product_quality varchar(30) //Note: [check(product_quality IN('Brand new', 'Second hand'))]
+  product_quantity int [not null]
+  //Note: product_status is a generated column 
+  seller_id int [ref: > sellers.id]
+}
+
+Table orders {
+  id int [pk, increment]
+  customer_id int [ref: > customers.id]
+  location_id int [ref: > locations.id]
+  order_date date [not null, default: 'getdate()']
+}
+
+Table discounts {
+  id int [pk, increment]
+  coupon_name VARCHAR(100) [not null]
+  availability_start DATE [not null]
+  availability_end DATE [not null]
+  //Note: disocunt_status is a generated column
+  discount_price decimal(5, 2) [not null]
+}
+
+Table order_details {
+  id int [pk, increment]
+  order_id int [ref: > orders.id]
+  product_id int [ref: > products.id]
+  discount_coupon int [ref: > discounts.id]
+  quantity int [not null]
+  price_at_order decimal(12, 2) [not null]
+  delivery_type varchar(60) [not null] //Note: CHECK(delivery_type IN('House Delivery', 'Pick up'))
+  //Note: Total_Price is a virtual column
+  final_discounted_price decimal(12, 2) [not null]
+  order_status varchar(25) [not null] // Note: CHECK(order_status IN('Pending', 'Completed', 'Shipping', 'Declined', 'Lost', 'Damaged') DEFAULT: 'Pending')
+  payment_type varchar(30) [not null] // Note: CHECK(payment_type IN('COD', 'Credit Card', 'Debit Card'))
+  payment_status varchar(30) [not null] // Note CHECK(payment_status IN('Pending', 'Paid') DEFAULT: 'Pending')
+}
+
+Table ratings {
+  id int [pk, increment]
+  customer_id int [ref: - customers.id]
+  product_id int [ref: - products.id]
+  order_detail_id int [ref: > order_details.id]
+  product_rating tinyint [not null] //Note: CHECK(product_rating IN(1, 2, 3, 4, 5))
+  seller_rating varchar(30) [not null] //Note: CHECK(seller_rating IN('Scammer', 'Refurbished Store', 'Legit Seller'))
+  description nvarchar(max) [null]
+  rating_date date [default:'getdate()']
+}
